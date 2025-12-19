@@ -1,0 +1,13 @@
+{% extends "employe/base.html" %}
+
+{% block content %}
+<form method="POST" class="space-y-4">
+    <p>Es-tu sûr de vouloir supprimer <strong>{{ employe.nom }}</strong> ?</p>
+    {% csrf_token %}
+
+    <div class="flex items-center gap-4">
+        <button type="submit" class="btn btn-error">oui, Supprimer</button>
+        <a href="{% url 'liste_employes' %}" class="btn btn-neutral">Annuler</a>
+    </div>
+</form>
+{% endblock %}
